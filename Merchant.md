@@ -1,13 +1,14 @@
-  - [Intro](#intro)
   - [Authorization](#authorization)
   - [Statuses](#statuses)
     - [IPN](#IPN)
     - [Deposit](#deposit)
     - [Withdraw](#withdraw)
   - [IPN Instant Payment Notification](#ipn-instant-payment-notification)
-    - [Amounts Logic](#amounts-logic)
     - [Creation](#creation)
     - [CallBack](#callback)
+    - [Get Info About Invoice](#get-info-about-invoice)
+    - [Get Invoices History](#get-invoices-history)
+  - [Deposit and Withdrawal](#deposit-and-withdrawal)
     - [History by Latest](#history-by-latest)
     - [History by Period](#history-by-period)
 
@@ -61,6 +62,16 @@ Statuses are used to determine the status of a payment at the current moment and
 
 ## IPN Instant Payment Notification 
 
+To create an invoice for replenishment, each time you apply, you create your own details for the replenishment by the user, which are active 3 hours after creation.
+
+If within 3 hours the account is not replenished according to the specified details on the invoice, the invoice is closed as `Cancel`.
+
+CalBask will be activated only if the `callback_url` parameter was specified when creating an invoice - if the parameter was not specified, then information on a specific invoice can be obtained only through the `/api/v1/merchant/invoice_status` method.
+
+To receive information on an invoice using `POST`, you need to call the `/api/v1/merchant/invoice_status` method with the `invoice` parameter of the payment information about which you want to receive.
+
+
+To obtain historical data, use the `/api/v1/merchant/invoice_list` method with the specified from and to time required to obtain historical data.
 
 This is method for creation Invoice with 
 
@@ -209,6 +220,13 @@ createdAt | STRING |  Time of invoice creation in format('Y-m-d H:i:s'),
 
 
   </details>
+
+
+
+## Deposit and Withdrawal
+
+
+
 
 
 ## History by Latest
