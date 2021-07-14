@@ -46,14 +46,15 @@ callback_url | STRING | NO | URL for receiving CallBack of invoice status
 
 Name | Type  | Description
 ------------ |  ------------ | ------------
+invoice | STRING  | Platform Internal invoice ID
+redirect_link | STRING | URL to page of payment 
+callback_url | STRING  | URL for receiving CallBack of invoice status
 currency | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
 payment_method | STRING  | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
+amount | STRING  | Expected amount of replenishment
 success_url | STRING  | URL for redirecting user in success case of payment
 error_url | STRING  | URL for redirecting user in unsuccessful case of payment
-amount | STRING  | Expected amount of replenishment
-nonce | STRING  | Timestamp equal parameter for request quantity regulation (1 per second)
 order_number | STRING  | Custom field for identify internal platform payments
-callback_url | STRING  | URL for receiving CallBack of invoice status
 
 
 
@@ -67,7 +68,7 @@ callback_url | STRING  | URL for receiving CallBack of invoice status
             "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
             "redirect_link":"https://coinsbit.io/merchant/9192b8ab-8582-4704-a48c-bd2cfcd08018",
             "callback_url":"https://yoursite.com//werwer",
-            "currency":"BTC",
+            "currency":"USDT",
             "payment_method:"TRX",
             "amount":"10",
             "success_url":"http://buy.ru",
