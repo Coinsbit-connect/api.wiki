@@ -102,7 +102,6 @@ amount | STRING  | Expected amount of replenishment
 actualAmount | STRING  | User paid amount
 credited | STRING  | Credited to your balance in Coinsbit amount (fee deducted)
 fee | STRING  | Amount which was deducted by receiving transaction by the Coinsbit (if exist)
-fee | STRING  | Amount which was deducted by receiving transaction by the Coinsbit (if exist)
 sysAddress | STRING | Basic address which used by payment
 address | STRING  | That is memo address which used by payments in Blockchain networks like Ripple, EOS etc. / Can be empty
 hash | STRING  | ID of user payment in Blockchain network
