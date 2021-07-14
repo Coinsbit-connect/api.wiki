@@ -5,12 +5,14 @@
   <summary>
   </summary>
 
-Type `POST`
 
 
 ```
 /api/v1/merchant/generate_nolimit_invoice
 ```
+
+Type `POST`
+
 
 **Request Parameters:**
 
