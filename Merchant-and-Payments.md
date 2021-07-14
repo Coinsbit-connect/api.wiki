@@ -296,23 +296,23 @@ updatedAt | STRING |  Time of invoice status updating in format('Y-m-d H:i:s')
    "message": "",
    "result": 
       {
-               {
-                  "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
-                  "order_number":"ID_10"
-                  "invoiceAmount":"1000",
-                  "ticker":"USDT",
-                  "payment_method":"ERC",
-                  "currency":"Tether USD",
-                  "amount":"1078.00000000",
-                  "actualAmount":"1100.00000000",
-                  "fee":"22.000000000000000000",
-                  "status":"successful",
-                  "address": "0xf353E0AB416b060da8D3E397679922EAcE7D78Db"
-                  "txHash": "0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
-                  "explorerLink": "https://etherscan.io/tx/0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
-                  "createdAt": "2019-10-11 21:12:23",
-                  "updatedAt": "2019-10-11 21:15:23",
-               }
+
+            "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+            "order_number":"ID_10"
+            "invoiceAmount":"1000",
+            "ticker":"USDT",
+            "payment_method":"ERC",
+            "currency":"Tether USD",
+            "amount":"1078.00000000",
+            "actualAmount":"1100.00000000",
+            "fee":"22.000000000000000000",
+            "status":"successful",
+            "address": "0xf353E0AB416b060da8D3E397679922EAcE7D78Db"
+            "txHash": "0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+            "explorerLink": "https://etherscan.io/tx/0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+            "createdAt": "2019-10-11 21:12:23",
+            "updatedAt": "2019-10-11 21:15:23",
+
       }
    "code": 200
 }
