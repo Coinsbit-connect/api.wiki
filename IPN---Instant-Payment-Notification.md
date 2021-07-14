@@ -6,6 +6,7 @@
   - [Amounts Logic](#amounts-logic)
   - [Unique address Invoice Creation](#unique-address-invoice-creation)
   - [CallBack for Unique address Invoice](#callback-for-unique-address-invoice)
+  - [History by Latest](#history-by-latest)
   - [History by period](#history-by-period)
 
 ## Inro
@@ -206,7 +207,7 @@ createdAt | STRING |  Time of invoice creation in format('Y-m-d H:i:s'),
   </details>
 
 
-## History by Period
+## History by Latest
 
 
   <details open>
@@ -293,7 +294,7 @@ order_number | STRING  | Custom field for identify internal platform payments
 </details>
 
 
-## History by Pagination
+## History by Period
 
 
   <details open>
