@@ -8,7 +8,7 @@
     - [CallBack](#callback)
     - [Get Info About Invoice](#get-info-about-invoice)
     - [Get Invoices History](#get-invoices-history)
-  - [Deposit and Withdrawal](#deposit-and-withdrawal)
+  - [Payments](#payments)
     - [History by Latest](#history-by-latest)
     - [History by Period](#history-by-period)
 
@@ -168,7 +168,7 @@ order_number | STRING  | Custom field for identify internal platform payments
 </details>
 
 
-## CallBack
+### CallBack
 
 
 If the `callback_url` parameter is specified in the request `/api/v1/merchant/generate_nolimit_invoice`, then when the invoice status changes, a `POST` request with invoice data will be sent to the specified URL `1 per min within an hour` after the invoice status is changed to `SUCCESSFUL` or `CANCEL`
@@ -223,9 +223,193 @@ createdAt | STRING |  Time of invoice creation in format('Y-m-d H:i:s'),
 
 
 
-## Deposit and Withdrawal
+
+## Get Info About Invoice
 
 
+  <details open>
+  <summary>
+  </summary>
+
+
+
+```
+/api/v1/merchant/invoice_list
+```
+
+Type `POST`
+
+
+**Request Parameters:**
+
+Name | Type | Mandatory | Description
+------------ | ------------ | ------------ | ------------
+invoice| STRING | YES | Platform Internal invoice ID which was generated after invoice creation
+nonce | STRING | YES | Timestamp equal parameter for request quantity regulation (1 per second)
+
+
+**Request:**
+
+
+```javascript
+{
+   "invoice":"a3ad686e-66ce-420f-a360-c0d3e96d6885",
+   "nonce":"microtime(true)*1000",
+}
+
+```
+
+**Response Parameters:**
+
+Name | Type  | Description
+------------ |  ------------ | ------------
+invoice | STRING  | Platform Internal invoice ID
+order_number | STRING  | Custom field for identify internal platform payments
+txId | STRING  | Custom field for identify internal platform payments not equal `invoice`
+ticker | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
+payment_method | STRING  | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
+amount | STRING  | Credited to your balance in Coinsbit amount (fee deducted)
+actualAmount | STRING  | User paid amount
+fee | STRING  |  Amount which was deducted by receiving transaction by the Coinsbit (if exist)
+status | STRING  |Status of payment - read [Statuses](#statuses)
+address | STRING  | Address in Blockchain network for payment
+txHash | STRING  | Transaction ID in Blockchain network
+explorerLink | STRING  | URL to payment in Blockchain
+createdAt | STRING  |  Time of invoice creation in format('Y-m-d H:i:s'),
+
+
+
+
+**Response:**
+```javascript
+{
+   "success": true,
+   "message": "",
+   "result": 
+      {
+         "records": 
+            [
+               {
+                  "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+                  "order_number":"ID_10"
+                  "txid":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+                  "ticker":"USDT",
+                  "payment_method":"ERC",
+                  "currency":"Tether USD",
+                  "amount":"1078.00000000",
+                  "actualAmount":"1100.00000000",
+                  "fee":"22.000000000000000000",
+                  "status":"successful",
+                  "address": "0xf353E0AB416b060da8D3E397679922EAcE7D78Db"
+                  "txHash": "0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+                  "explorerLink": "https://etherscan.io/tx/0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+                  "createdAt": "2019-10-11 21:12:23",
+               }
+            ]
+      }
+   "code": 200
+}
+
+```
+
+</details>
+
+
+## Get Invoices History
+
+
+  <details open>
+  <summary>
+  </summary>
+
+
+
+```
+/api/v1/merchant/invoice_list
+```
+
+Type `POST`
+
+
+**Request Parameters:**
+
+Name | Type | Mandatory | Description
+------------ | ------------ | ------------ | ------------
+from | TimeStamp | YES | Timestamp period from 
+to | TimeStamp | YES | Timestamp period from 
+nonce | STRING | YES | Timestamp equal parameter for request quantity regulation (1 per second)
+
+
+**Request:**
+
+
+```javascript
+{
+   "from":"1617756100",
+   "to":"1618756228",
+   "nonce":"microtime(true)*1000",
+}
+
+```
+
+**Response Parameters:**
+
+Name | Type  | Description
+------------ |  ------------ | ------------
+invoice | STRING  | Platform Internal invoice ID
+order_number | STRING  | Custom field for identify internal platform payments
+txId | STRING  | Custom field for identify internal platform payments not equal `invoice`
+ticker | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
+payment_method | STRING  | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
+amount | STRING  | Credited to your balance in Coinsbit amount (fee deducted)
+actualAmount | STRING  | User paid amount
+fee | STRING  |  Amount which was deducted by receiving transaction by the Coinsbit (if exist)
+status | STRING  |Status of payment - read [Statuses](#statuses)
+address | STRING  | Address in Blockchain network for payment
+txHash | STRING  | Transaction ID in Blockchain network
+explorerLink | STRING  | URL to payment in Blockchain
+createdAt | STRING  |  Time of invoice creation in format('Y-m-d H:i:s'),
+
+
+
+
+**Response:**
+```javascript
+{
+   "success": true,
+   "message": "",
+   "result": 
+      {
+         "records": 
+            [
+               {
+                  "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+                  "order_number":"ID_10"
+                  "txid":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+                  "ticker":"USDT",
+                  "payment_method":"ERC",
+                  "currency":"Tether USD",
+                  "amount":"1078.00000000",
+                  "actualAmount":"1100.00000000",
+                  "fee":"22.000000000000000000",
+                  "status":"successful",
+                  "address": "0xf353E0AB416b060da8D3E397679922EAcE7D78Db"
+                  "txHash": "0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+                  "explorerLink": "https://etherscan.io/tx/0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+                  "createdAt": "2019-10-11 21:12:23",
+               }
+            ]
+      }
+   "code": 200
+}
+
+```
+
+</details>
+
+
+
+## Payments
 
 
 
@@ -277,7 +461,7 @@ Name | Type  | Description
 ------------ |  ------------ | ------------
 invoice | STRING  | Platform Internal invoice ID
 order_number | STRING  | Custom field for identify internal platform payments
-order_number | STRING  | Custom field for identify internal platform payments
+txId | STRING  | Custom field for identify internal platform payments not equal `invoice`
 Ticker | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
 Currency | STRING  | Currency name to payment ( Teather USD / Bitcoin / Litecoin) 
 payment_method | STRING  | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
@@ -373,8 +557,8 @@ Name | Type  | Description
 ------------ |  ------------ | ------------
 invoice | STRING  | Platform Internal invoice ID
 order_number | STRING  | Custom field for identify internal platform payments
-order_number | STRING  | Custom field for identify internal platform payments
-Ticker | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
+txId | STRING  | Custom field for identify internal platform payments not equal `invoice`
+ticker | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
 Currency | STRING  | Currency name to payment ( Teather USD / Bitcoin / Litecoin) 
 payment_method | STRING  | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
 amount | STRING  | Credited to your balance in Coinsbit amount (fee deducted)
