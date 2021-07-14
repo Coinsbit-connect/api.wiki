@@ -314,7 +314,6 @@ updatedAt | STRING |  Time of invoice status updating in format('Y-m-d H:i:s')
                   "createdAt": "2019-10-11 21:12:23",
                   "updatedAt": "2019-10-11 21:15:23",
                }
-            ]
       }
    "code": 200
 }
