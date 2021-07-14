@@ -46,10 +46,10 @@ Statuses are used to determine the status of a payment at the current moment and
 
 ## Amounts Logic
 
-`Amount` - that is parameters which shows how exactly was credited to Coinsbit balance ( fee included ) 
-`ActualAmount` - that is parameters which shows how exactly was paid by your invoice or deposit ( without fee ) 
-`InvoiceAmount` - that is parameters which shows how mach need to pay by created invoice or transaction
-`Fee` - that is parameters which shows how mach need was charged by transaction ( if it was )
+* `Amount` - that is parameters which shows how exactly was credited to Coinsbit balance ( fee included ) 
+* `ActualAmount` - that is parameters which shows how exactly was paid by your invoice or deposit ( without fee ) 
+* `InvoiceAmount` - that is parameters which shows how mach need to pay by created invoice or transaction
+* `Fee` - that is parameters which shows how mach need was charged by transaction ( if it was )
 
 
 
