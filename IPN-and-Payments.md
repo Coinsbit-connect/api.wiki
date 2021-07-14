@@ -234,7 +234,7 @@ createdAt | STRING |  Time of invoice creation in format('Y-m-d H:i:s'),
 
 
 ```
-/api/v1/merchant/invoice_list
+/api/v1/merchant/invoice_status
 ```
 
 Type `POST`
