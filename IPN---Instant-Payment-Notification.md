@@ -85,11 +85,13 @@ order_number | STRING  | Custom field for identify internal platform payments
 
 ### CallBack for Unique address Invoice 
 
+
+If the `callback_url` parameter is specified in the request `/api/v1/merchant/generate_nolimit_invoice`, then when the invoice status changes, a `POST` request with invoice data will be sent to the specified URL `1 per min within an hour` after the invoice status is changed to `SUCCESS` or `CANCEL`
+
   <details open>
   <summary>
   </summary>
 
-If the `callback_url` parameter is specified in the request `/api/v1/merchant/generate_nolimit_invoice`, then when the invoice status changes, a `POST` request with invoice data will be sent to the specified URL `1 per min within an hour` after the invoice status is changed to `SUCCESS` or `CANCEL`
 
 Name | Type  | Description
 ------------ |  ------------ | ------------
