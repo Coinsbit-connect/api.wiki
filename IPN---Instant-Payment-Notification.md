@@ -7,7 +7,7 @@
   - [Unique address Invoice Creation](#unique-address-invoice-creation)
   - [CallBack for Unique address Invoice](#callback-for-unique-address-invoice)
   - [History by Latest](#history-by-latest)
-  - [History by period](#history-by-period)
+  - [History by Period](#history-by-period)
 
 ## Inro
 
@@ -227,28 +227,24 @@ Type `POST`
 
 Name | Type | Mandatory | Description
 ------------ | ------------ | ------------ | ------------
-currency | STRING | YES | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
-payment_method | STRING | NO | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
-success_url | STRING | YES | URL for redirecting user in success case of payment
-error_url | STRING | YES | URL for redirecting user in unsuccessful case of payment
-invoiceAmount | STRING | YES | Expected amount of replenishment
+ticker| STRING | YES | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
+limit | STRING | YES | min:1 max:1000
+offset | STRING | YES | Pagination, max:100
+type | STRING | YES | `deposit` or `withdraw` - type of transaction (invoice = deposit=ipn)
 nonce | STRING | YES | Timestamp equal parameter for request quantity regulation (1 per second)
-order_number | STRING | NO | Custom field for identify internal platform payments
-callback_url | STRING | NO | URL for receiving CallBack of invoice status
+
 
 **Request:**
 
 
 ```javascript
 {
-      "currency":"USDT",
-      "payment_method":"TRX", 
-      "success_url":"http://yoursite.com/success",
-      "error_url":"http://yoursite.com/error",
-      "callback_url":"https://yoursite.com/envirement",
-      "invoiceAmount":"1000",
-      "order_number":"ID_10",
-      "nonce":"microtime(true)*1000",
+   "ticker":"USDT",  
+   "limit":"5",    //лимит записей которые вернет запрос min:1|max:1000
+   "offset":"0",
+   "type":"deposit",
+   "nonce":"microtime(true)*1000",
+
 }
 
 ```
@@ -258,37 +254,53 @@ callback_url | STRING | NO | URL for receiving CallBack of invoice status
 Name | Type  | Description
 ------------ |  ------------ | ------------
 invoice | STRING  | Platform Internal invoice ID
-redirect_link | STRING | URL to page of payment 
-callback_url | STRING  | URL for receiving CallBack of invoice status
-ticker | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
-payment_method | STRING  | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
-invoiceAmount | STRING  | Expected amount of replenishment
-success_url | STRING  | URL for redirecting user in successful case of payment
-error_url | STRING  | URL for redirecting user in unsuccessful case of payment
 order_number | STRING  | Custom field for identify internal platform payments
+order_number | STRING  | Custom field for identify internal platform payments
+Ticker | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
+Currency | STRING  | Currency name to payment ( Teather USD / Bitcoin / Litecoin) 
+payment_method | STRING  | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
+amount | STRING  | Credited to your balance in Coinsbit amount (fee deducted)
+actualAmount | STRING  | User paid amount
+fee | STRING  |  Amount which was deducted by receiving transaction by the Coinsbit (if exist)
+status | STRING  |Status of payment - read [Statuses](#statuses)
+address | STRING  | Address in Blockchain network for payment
+txHash | STRING  | Transaction ID in Blockchain network
+explorerLink | STRING  | URL to payment in Blockchain
+createdAt | STRING  |  Time of invoice creation in format('Y-m-d H:i:s'),
+
 
 
 
 **Response:**
 ```javascript
 {
-    "success":"1"
-    "message"
-    "result":"Array"
-        {
-            "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
-            "redirect_link":"https://coinsbit.io/merchant/9192b8ab-8582-4704-a48c-bd2cfcd08018",
-            "callback_url":"https://yoursite.com//werwer",
-            "ticker":"USDT",
-            "payment_method:"ERC",
-            "invoiceAmount":"1000",
-            "success_url":"http://buy.ru",
-            "error_url":"http://buy.ru",
-            "order_number":"ID_10",
-        }
-
-    "code":"200"
+   "success": true,
+   "message": "",
+   "result": 
+      {
+         "records": 
+            [
+               {
+                  "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+                  "order_number":"ID_10"
+                  "txid":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+                  "ticker":"USDT",
+                  "payment_method":"ERC",
+                  "currency":"Tether USD",
+                  "amount":"1078.00000000",
+                  "actualAmount":"1100.00000000",
+                  "fee":"22.000000000000000000",
+                  "status":"successful",
+                  "address": "0xf353E0AB416b060da8D3E397679922EAcE7D78Db"
+                  "txHash": "0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+                  "explorerLink": "https://etherscan.io/tx/0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+                  "createdAt": "2019-10-11 21:12:23",
+               }
+            ]
+      }
+   "code": 200
 }
+
 ```
 
 </details>
