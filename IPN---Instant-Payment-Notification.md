@@ -8,7 +8,7 @@
 
 
 ```
-/api/v1/merchant/generate_nolimit_invoice
+/api/v1/merchant/ipn_create
 ```
 
 Type `POST`
