@@ -193,7 +193,9 @@ hash | STRING  | ID of user payment in Blockchain network
 type | STRING  | FIAT or CRYPTO - type of payment coin or currency
 status | STRING  | Status of payment - read [Statuses](#statuses)
 order_number | STRING  | Custom field for identify internal platform payments
-createdAt | STRING |  Time of invoice creation in format('Y-m-d H:i:s'),
+createdAt | STRING |  Time of invoice creation in format('Y-m-d H:i:s')
+updatedAt | STRING |  Time of invoice status updating in format('Y-m-d H:i:s')
+
 
 
 
@@ -215,6 +217,7 @@ createdAt | STRING |  Time of invoice creation in format('Y-m-d H:i:s'),
    "status":"SUCCESS",
    "order_number":"ID_10",
    "createdAt":"2019-10-11 21:12:23",
+   "updateAt":"2019-10-11 21:15:23",
 }
 ```
 
@@ -265,7 +268,7 @@ Name | Type  | Description
 ------------ |  ------------ | ------------
 invoice | STRING  | Platform Internal invoice ID
 order_number | STRING  | Custom field for identify internal platform payments
-txId | STRING  | Custom field for identify internal platform payments not equal `invoice`
+invoiceAmount | STRING | YES | Expected amount of replenishment
 ticker | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
 payment_method | STRING  | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
 amount | STRING  | Credited to your balance in Coinsbit amount (fee deducted)
@@ -275,7 +278,8 @@ status | STRING  |Status of payment - read [Statuses](#statuses)
 address | STRING  | Address in Blockchain network for payment
 txHash | STRING  | Transaction ID in Blockchain network
 explorerLink | STRING  | URL to payment in Blockchain
-createdAt | STRING  |  Time of invoice creation in format('Y-m-d H:i:s'),
+createdAt | STRING  |  Time of invoice creation in format('Y-m-d H:i:s')
+updatedAt | STRING |  Time of invoice status updating in format('Y-m-d H:i:s')
 
 
 
@@ -292,7 +296,7 @@ createdAt | STRING  |  Time of invoice creation in format('Y-m-d H:i:s'),
                {
                   "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
                   "order_number":"ID_10"
-                  "txid":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+                  "invoiceAmount":"1000",
                   "ticker":"USDT",
                   "payment_method":"ERC",
                   "currency":"Tether USD",
@@ -304,6 +308,7 @@ createdAt | STRING  |  Time of invoice creation in format('Y-m-d H:i:s'),
                   "txHash": "0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
                   "explorerLink": "https://etherscan.io/tx/0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
                   "createdAt": "2019-10-11 21:12:23",
+                  "updatedAt": "2019-10-11 21:12:23",
                }
             ]
       }
@@ -358,7 +363,7 @@ Name | Type  | Description
 ------------ |  ------------ | ------------
 invoice | STRING  | Platform Internal invoice ID
 order_number | STRING  | Custom field for identify internal platform payments
-txId | STRING  | Custom field for identify internal platform payments not equal `invoice`
+invoiceAmount | STRING | YES | Expected amount of replenishment
 ticker | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
 payment_method | STRING  | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
 amount | STRING  | Credited to your balance in Coinsbit amount (fee deducted)
@@ -369,6 +374,7 @@ address | STRING  | Address in Blockchain network for payment
 txHash | STRING  | Transaction ID in Blockchain network
 explorerLink | STRING  | URL to payment in Blockchain
 createdAt | STRING  |  Time of invoice creation in format('Y-m-d H:i:s'),
+updatedAt | STRING |  Time of invoice status updating in format('Y-m-d H:i:s')
 
 
 
@@ -385,7 +391,7 @@ createdAt | STRING  |  Time of invoice creation in format('Y-m-d H:i:s'),
                {
                   "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
                   "order_number":"ID_10"
-                  "txid":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+                  "invoiceAmount":"1000",
                   "ticker":"USDT",
                   "payment_method":"ERC",
                   "currency":"Tether USD",
@@ -397,6 +403,24 @@ createdAt | STRING  |  Time of invoice creation in format('Y-m-d H:i:s'),
                   "txHash": "0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
                   "explorerLink": "https://etherscan.io/tx/0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
                   "createdAt": "2019-10-11 21:12:23",
+                  "updatedAt": "2019-10-11 21:12:23",
+               },
+               {
+                  "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+                  "order_number":"ID_10"
+                  "invoiceAmount":"1000",
+                  "ticker":"USDT",
+                  "payment_method":"ERC",
+                  "currency":"Tether USD",
+                  "amount":"1078.00000000",
+                  "actualAmount":"1100.00000000",
+                  "fee":"22.000000000000000000",
+                  "status":"successful",
+                  "address": "0xf353E0AB416b060da8D3E397679922EAcE7D78Db"
+                  "txHash": "0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+                  "explorerLink": "https://etherscan.io/tx/0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+                  "createdAt": "2019-10-11 21:12:23",
+                  "updatedAt": "2019-10-11 21:12:23",
                }
             ]
       }
