@@ -73,7 +73,7 @@ To receive information on an invoice using `POST`, you need to call the `/api/v1
 
 To obtain historical data, use the `/api/v1/merchant/invoice_list` method with the specified from and to time required to obtain historical data.
 
-This is method for creation Invoice with 
+Amount logic description 
 
 * `Amount` - that is parameters which shows how exactly was credited to Coinsbit balance ( fee included ) 
 * `ActualAmount` - that is parameters which shows how exactly was paid by your invoice or deposit ( without fee ) 
