@@ -6,6 +6,7 @@
   - [Amounts Logic](#amounts-logic)
   - [Unique address Invoice Creation](#unique-address-invoice-creation)
   - [CallBack for Unique address Invoice](#callback-for-unique-address-invoice)
+  - [History by period](#history-by-period)
 
 ## Inro
 
@@ -29,19 +30,29 @@ weKey - key for websockets
 
 Statuses are used to determine the status of a payment at the current moment and have common names in payment systems
 
+### Invoice
 
-### Invoice or Deposit
+used for 
 
 * `INITIALIZATION` - initial status when created
 * `PENDING` - waiting for payment from the user
 * `SUCCESS` - successful payment
 * `CANCEL` - unsuccessful invoice
 
+
+### Deposit
+
+* `PENDING` - waiting for payment 
+* `SUCCESSFUL` - successful payment
+* `IN PROCESS` - waiting for network confirmation
+* `CANCELED` - unsuccessful invoice
+* `UNKNOWN` - payment is unauthorized 
+
 ### Withdraw
 
 * `PENDING` - waiting for success response from blockchain network
 * `UNCONFIRMED_BY_ADMIN` - waiting for checking by admin in case if something went wrong
-* `SUCCESS` - withdrawal successful
+* `SUCCESSFUL` - withdrawal successful
 * `CANCEL` - withdrawal unsuccessful
 
 ## Amounts Logic
@@ -65,6 +76,147 @@ Statuses are used to determine the status of a payment at the current moment and
 
 ```
 /api/v1/merchant/ipn_create
+```
+
+Type `POST`
+
+
+**Request Parameters:**
+
+Name | Type | Mandatory | Description
+------------ | ------------ | ------------ | ------------
+ticker | STRING | YES | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
+payment_method | STRING | NO | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
+success_url | STRING | YES | URL for redirecting user in success case of payment
+error_url | STRING | YES | URL for redirecting user in unsuccessful case of payment
+invoiceAmount | STRING | YES | Expected amount of replenishment
+nonce | STRING | YES | Timestamp equal parameter for request quantity regulation (1 per second)
+order_number | STRING | NO | Custom field for identify internal platform payments
+callback_url | STRING | NO | URL for receiving CallBack of invoice status
+
+**Request:**
+
+
+```javascript
+{
+      "ticker":"USDT",
+      "payment_method":"TRX", 
+      "success_url":"http://yoursite.com/success",
+      "error_url":"http://yoursite.com/error",
+      "callback_url":"https://yoursite.com/envirement",
+      "invoiceAmount":"1000",
+      "order_number":"ID_10",
+      "nonce":"microtime(true)*1000",
+}
+
+```
+
+**Response Parameters:**
+
+Name | Type  | Description
+------------ |  ------------ | ------------
+invoice | STRING  | Platform Internal invoice ID
+redirect_link | STRING | URL to page of payment 
+callback_url | STRING  | URL for receiving CallBack of invoice status
+ticker | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
+payment_method | STRING  | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
+invoiceAmount | STRING  | Expected amount of replenishment
+success_url | STRING  | URL for redirecting user in successful case of payment
+error_url | STRING  | URL for redirecting user in unsuccessful case of payment
+order_number | STRING  | Custom field for identify internal platform payments
+
+
+
+**Response:**
+```javascript
+{
+    "success":"1"
+    "message"
+    "result":"Array"
+        {
+            "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+            "redirect_link":"https://coinsbit.io/merchant/9192b8ab-8582-4704-a48c-bd2cfcd08018",
+            "callback_url":"https://yoursite.com//werwer",
+            "ticker":"USDT",
+            "payment_method:"ERC",
+            "invoiceAmount":"1000",
+            "success_url":"http://buy.ru",
+            "error_url":"http://buy.ru",
+            "order_number":"ID_10",
+        }
+
+    "code":"200"
+}
+```
+
+</details>
+
+
+## CallBack for Unique address Invoice 
+
+
+If the `callback_url` parameter is specified in the request `/api/v1/merchant/generate_nolimit_invoice`, then when the invoice status changes, a `POST` request with invoice data will be sent to the specified URL `1 per min within an hour` after the invoice status is changed to `SUCCESSFUL` or `CANCEL`
+
+  <details open>
+  <summary>
+  </summary>
+
+
+Name | Type  | Description
+------------ |  ------------ | ------------
+invoice | STRING  | Platform Internal invoice ID
+ticker | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
+payment_method | STRING  | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
+invoiceAmount | STRING  | Expected amount of replenishment
+actualAmount | STRING  | User paid amount
+amount | STRING  | Credited to your balance in Coinsbit amount (fee deducted)
+fee | STRING  | Amount which was deducted by receiving transaction by the Coinsbit (if exist)
+sysAddress | STRING | Basic address which used by payment
+address | STRING  | That is memo address which used by payments in Blockchain networks like Ripple, EOS etc. / Can be empty
+hash | STRING  | ID of user payment in Blockchain network
+type | STRING  | FIAT or CRYPTO - type of payment coin or currency
+status | STRING  | Status of payment - read [Statuses](#statuses)
+order_number | STRING  | Custom field for identify internal platform payments
+createdAt | STRING |  Time of invoice creation in format('Y-m-d H:i:s'),
+
+
+
+**Response:**
+```javascript
+{
+   "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+   "redirect_link":"https://coinsbit.io/merchant/9192b8ab-8582-4704-a48c-bd2cfcd08018",
+   "ticker":"USDT",
+   "payment_method":"ERC",
+   "invoiceAmount":"1000",
+   "actualAmount":"1100",
+   "amount":"1078",
+   "fee":"22",
+   "sysAddress":"0xf353E0AB416b060da8D3E397679922EAcE7D78Db",
+   "address":"10392923",
+   "hash":"0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+   "type":"CRYPTO", 
+   "status":"SUCCESS",
+   "order_number":"ID_10",
+   "createdAt":"2019-10-11 21:12:23",
+}
+```
+
+
+  </details>
+
+
+## History by Period
+
+
+  <details open>
+  <summary>
+  </summary>
+
+
+
+```
+/api/v1/payment/transactionslist
 ```
 
 Type `POST`
@@ -107,10 +259,10 @@ Name | Type  | Description
 invoice | STRING  | Platform Internal invoice ID
 redirect_link | STRING | URL to page of payment 
 callback_url | STRING  | URL for receiving CallBack of invoice status
-currency | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
+ticker | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
 payment_method | STRING  | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
 invoiceAmount | STRING  | Expected amount of replenishment
-success_url | STRING  | URL for redirecting user in success case of payment
+success_url | STRING  | URL for redirecting user in successful case of payment
 error_url | STRING  | URL for redirecting user in unsuccessful case of payment
 order_number | STRING  | Custom field for identify internal platform payments
 
@@ -126,7 +278,7 @@ order_number | STRING  | Custom field for identify internal platform payments
             "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
             "redirect_link":"https://coinsbit.io/merchant/9192b8ab-8582-4704-a48c-bd2cfcd08018",
             "callback_url":"https://yoursite.com//werwer",
-            "currency":"USDT",
+            "ticker":"USDT",
             "payment_method:"ERC",
             "invoiceAmount":"1000",
             "success_url":"http://buy.ru",
@@ -141,56 +293,97 @@ order_number | STRING  | Custom field for identify internal platform payments
 </details>
 
 
-## CallBack for Unique address Invoice 
+## History by Pagination
 
-
-If the `callback_url` parameter is specified in the request `/api/v1/merchant/generate_nolimit_invoice`, then when the invoice status changes, a `POST` request with invoice data will be sent to the specified URL `1 per min within an hour` after the invoice status is changed to `SUCCESS` or `CANCEL`
 
   <details open>
   <summary>
   </summary>
 
 
+
+```
+/api/v1/payment/transactionstimerangelist
+```
+
+Type `POST`
+
+
+**Request Parameters:**
+
+Name | Type | Mandatory | Description
+------------ | ------------ | ------------ | ------------
+from | TimeStamp | YES | Timestamp period from 
+to | TimeStamp | YES | Timestamp period from 
+type | STRING | YES | `deposit` or `withdraw` - type of transaction (invoice = deposit=ipn)
+nonce | STRING | YES | Timestamp equal parameter for request quantity regulation (1 per second)
+
+
+**Request:**
+
+
+```javascript
+{
+   "from":"1617756100",
+   "to":"1618756228",
+   "type":"deposit",
+   "nonce":"microtime(true)*1000",
+}
+
+```
+
+**Response Parameters:**
+
 Name | Type  | Description
 ------------ |  ------------ | ------------
 invoice | STRING  | Platform Internal invoice ID
-currency | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
-payment_method | STRING  | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
-invoiceAmount | STRING  | Expected amount of replenishment
-actualAmount | STRING  | User paid amount
-amount | STRING  | Credited to your balance in Coinsbit amount (fee deducted)
-fee | STRING  | Amount which was deducted by receiving transaction by the Coinsbit (if exist)
-sysAddress | STRING | Basic address which used by payment
-address | STRING  | That is memo address which used by payments in Blockchain networks like Ripple, EOS etc. / Can be empty
-hash | STRING  | ID of user payment in Blockchain network
-type | STRING  | FIAT or CRYPTO - type of payment coin or currency
-status | STRING  | Status of payment - read [Statuses](#statuses)
 order_number | STRING  | Custom field for identify internal platform payments
-createdAt | STRING |  Time of invoice creation in format('Y-m-d H:i:s'),
+order_number | STRING  | Custom field for identify internal platform payments
+Ticker | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
+Currency | STRING  | Currency name to payment ( Teather USD / Bitcoin / Litecoin) 
+payment_method | STRING  | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
+amount | STRING  | Credited to your balance in Coinsbit amount (fee deducted)
+actualAmount | STRING  | User paid amount
+fee | STRING  |  Amount which was deducted by receiving transaction by the Coinsbit (if exist)
+status | STRING  |Status of payment - read [Statuses](#statuses)
+address | STRING  | Address in Blockchain network for payment
+txHash | STRING  | Transaction ID in Blockchain network
+explorerLink | STRING  | URL to payment in Blockchain
+createdAt | STRING  |  Time of invoice creation in format('Y-m-d H:i:s'),
+
 
 
 
 **Response:**
 ```javascript
 {
-   "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
-   "currency":"https://coinsbit.io/merchant/9192b8ab-8582-4704-a48c-bd2cfcd08018",
-   "payment_method":"ERC",
-   "invoiceAmount":"1000",
-   "actualAmount":"1100",
-   "amount":"1078",
-   "fee":"22",
-   "sysAddress":"0xf353E0AB416b060da8D3E397679922EAcE7D78Db",
-   "address":"10392923",
-   "hash":"0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
-   "type":"CRYPTO", 
-   "status":"SUCCESS",
-   "order_number":"ID_10",
-   "createdAt":"2019-10-11 21:12:23",
+   "success": true,
+   "message": "",
+   "result": 
+      {
+         "records": 
+            [
+               {
+                  "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+                  "order_number":"ID_10"
+                  "txid":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+                  "ticker":"USDT",
+                  "payment_method":"ERC",
+                  "currency":"Tether USD",
+                  "amount":"1078.00000000",
+                  "actualAmount":"1100.00000000",
+                  "fee":"22.000000000000000000",
+                  "status":"successful",
+                  "address": "0xf353E0AB416b060da8D3E397679922EAcE7D78Db"
+                  "txHash": "0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+                  "explorerLink": "https://etherscan.io/tx/0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+                  "createdAt": "2019-10-11 21:12:23",
+               }
+            ]
+      }
+   "code": 200
 }
+
 ```
 
-
-  </details>
-
-
+</details>
