@@ -69,8 +69,8 @@ order_number | STRING  | Custom field for identify internal platform payments
             "redirect_link":"https://coinsbit.io/merchant/9192b8ab-8582-4704-a48c-bd2cfcd08018",
             "callback_url":"https://yoursite.com//werwer",
             "currency":"USDT",
-            "payment_method:"TRX",
-            "amount":"10",
+            "payment_method:"ERC",
+            "amount":"1000",
             "success_url":"http://buy.ru",
             "error_url":"http://buy.ru",
             "order_number":"ID_10",
@@ -81,3 +81,57 @@ order_number | STRING  | Custom field for identify internal platform payments
 ```
 
 </details>
+
+
+### CallBack for Unique address Invoice 
+
+  <details open>
+  <summary>
+  </summary>
+
+If the `callback_url` parameter is specified in the request `/api/v1/merchant/generate_nolimit_invoice`, then when the invoice status changes, a `POST` request with invoice data will be sent to the specified URL `1 per min within an hour` after the invoice status is changed to `SUCCESS` or `CANCEL`
+
+Name | Type  | Description
+------------ |  ------------ | ------------
+invoice | STRING  | Platform Internal invoice ID
+currency | STRING  | Currency ticker to payment ( USDT / USD / EUR / BTC ) 
+payment_method | STRING  | Default for coins - basic, Default for tokens - ERC, Can be for tokens: BSC, TRX
+amount | STRING  | Expected amount of replenishment
+actualAmount | STRING  | User paid amount
+credited | STRING  | Credited to your balance in Coinsbit amount (fee deducted)
+fee | STRING  | Amount which was deducted by receiving transaction by the Coinsbit (if exist)
+fee | STRING  | Amount which was deducted by receiving transaction by the Coinsbit (if exist)
+sysAddress | STRING | Basic address which used by payment
+address | STRING  | That is memo address which used by payments in Blockchain networks like Ripple, EOS etc. / Can be empty
+hash | STRING  | ID of user payment in Blockchain network
+type | STRING  | FIAT or CRYPTO - type of payment coin or currency
+status | STRING  | Status of payment - read [Statuses](#statuses)
+order_number | STRING  | Custom field for identify internal platform payments
+createdAt | STRING |  Time of invoice creation in format('Y-m-d H:i:s'),
+
+
+
+**Response:**
+```javascript
+{
+   "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+   "currency":"https://coinsbit.io/merchant/9192b8ab-8582-4704-a48c-bd2cfcd08018",
+   "payment_method":"ERC",
+   "amount":"1000",
+   "actualAmount":"1100",
+   "credited":"1078",
+   "fee":"22",
+   "sysAddress":"0xf353E0AB416b060da8D3E397679922EAcE7D78Db",
+   "address":"10392923",
+   "hash":"0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+   "type":"CRYPTO", 
+   "status":"SUCCESS",
+   "order_number":"ID_10",
+   "createdAt":"2019-10-11 21:12:23",
+}
+```
+
+
+  </details>
+
+
