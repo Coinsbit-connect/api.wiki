@@ -1,13 +1,15 @@
   - [Intro](#intro)
   - [Authorization](#authorization)
   - [Statuses](#statuses)
-    - [invoice-or-deposit](#invoice-or-deposit)
+    - [IPN](#IPN)
+    - [Deposit](#deposit)
     - [Withdraw](#withdraw)
-  - [Amounts Logic](#amounts-logic)
-  - [Unique address Invoice Creation](#unique-address-invoice-creation)
-  - [CallBack for Unique address Invoice](#callback-for-unique-address-invoice)
-  - [History by Latest](#history-by-latest)
-  - [History by Period](#history-by-period)
+  - [IPN Instant Payment Notification](#ipn-instant-payment-notification)
+    - [Amounts Logic](#amounts-logic)
+    - [Unique address Invoice Creation](#unique-address-invoice-creation)
+    - [CallBack](#callback)
+    - [History by Latest](#history-by-latest)
+    - [History by Period](#history-by-period)
 
 ## Inro
 
@@ -31,9 +33,8 @@ weKey - key for websockets
 
 Statuses are used to determine the status of a payment at the current moment and have common names in payment systems
 
-### Invoice
+### IPN
 
-used for 
 
 * `INITIALIZATION` - initial status when created
 * `PENDING` - waiting for payment from the user
@@ -56,18 +57,19 @@ used for
 * `SUCCESSFUL` - withdrawal successful
 * `CANCEL` - withdrawal unsuccessful
 
-## Amounts Logic
+
+
+
+
+
+## IPN Instant Payment Notification 
+
+### Amounts Logic
 
 * `Amount` - that is parameters which shows how exactly was credited to Coinsbit balance ( fee included ) 
 * `ActualAmount` - that is parameters which shows how exactly was paid by your invoice or deposit ( without fee ) 
 * `InvoiceAmount` - that is parameters which shows how mach need to pay by created invoice or transaction
 * `Fee` - that is parameters which shows how mach need was charged by transaction ( if it was )
-
-
-
-
-## Unique address Invoice Creation
-
 
   <details open>
   <summary>
@@ -153,7 +155,7 @@ order_number | STRING  | Custom field for identify internal platform payments
 </details>
 
 
-## CallBack for Unique address Invoice 
+## CallBack
 
 
 If the `callback_url` parameter is specified in the request `/api/v1/merchant/generate_nolimit_invoice`, then when the invoice status changes, a `POST` request with invoice data will be sent to the specified URL `1 per min within an hour` after the invoice status is changed to `SUCCESSFUL` or `CANCEL`
