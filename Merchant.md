@@ -6,7 +6,7 @@
     - [Withdraw](#withdraw)
   - [IPN Instant Payment Notification](#ipn-instant-payment-notification)
     - [Amounts Logic](#amounts-logic)
-    - [Unique address Invoice Creation](#unique-address-invoice-creation)
+    - [Creation](#creation)
     - [CallBack](#callback)
     - [History by Latest](#history-by-latest)
     - [History by Period](#history-by-period)
@@ -59,10 +59,10 @@ Statuses are used to determine the status of a payment at the current moment and
 
 
 
-
-
-
 ## IPN Instant Payment Notification 
+
+
+
 
 ### Amounts Logic
 
@@ -71,6 +71,10 @@ Statuses are used to determine the status of a payment at the current moment and
 * `InvoiceAmount` - that is parameters which shows how mach need to pay by created invoice or transaction
 * `Fee` - that is parameters which shows how mach need was charged by transaction ( if it was )
 
+
+
+
+## Creation
   <details open>
   <summary>
   </summary>
