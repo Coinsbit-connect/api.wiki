@@ -1,4 +1,57 @@
-### Unique address Invoice Creation
+  - [Intro](#intro)
+  - [Authorization](#authorization)
+  - [Statuses](#statuses)
+  - [Amounts Logic](#amounts-logic)
+  - [Unique address Invoice Creation](#unique-address-invoice-creation)
+  - [CallBack for Unique address Invoice](#callback-for-unique-address-invoice)
+
+## Inro
+
+## Authorization
+
+Follow 5 simple steps to use private methods:
+
+* Before authorization, you need to log in to https://coinsbit.io/login or register if the user has not yet been created https://coinsbit.io/register.
+* After authorization, you need to go to https://coinsbit.io/user/security-main and activate 2-factor authentication.
+* After enabling 2-factor authentication, you need to go to the API manager to create API keys that will be required for authorization in the API https://coinsbit.io/user/api.
+* To create keys, click Add Key and the 1st package of keys for connecting the API will be created. Key packages can be up to 5 pieces.
+* Before using the apkey, they must be activated - for this, on the created package, click on the switch which will switch them to the "Active" state.
+
+
+Each package will contain 3 keys:
+apiKey - public key
+apiSecret - private key
+weKey - key for websockets
+
+## Statuses
+
+Statuses are used to determine the status of a payment at the current moment and have common names in payment systems
+
+
+###Invoice or Deposit
+
+`INITIALIZATION` - initial status when created
+`PENDING` - waiting for payment from the user
+`SUCCESS` - successful payment
+`CANCEL` - unsuccessful invoice
+
+###Withdraw
+`PENDING` - waiting for success response from blockchain network
+`UNCONFIRMED_BY_ADMIN` - waiting for checking by admin in case if something went wrong
+`SUCCESS` - withdrawal successful
+`CANCEL` - withdrawal unsuccessful
+
+## Amounts Logic
+
+`Amount` - that is parameters which shows how exactly was credited to Coinsbit balance ( fee included ) 
+`ActualAmount` - that is parameters which shows how exactly was paid by your invoice or deposit ( without fee ) 
+`InvoiceAmount` - that is parameters which shows how mach need to pay by created invoice or transaction
+`Fee` - that is parameters which shows how mach need was charged by transaction ( if it was )
+
+
+
+
+## Unique address Invoice Creation
 
 
   <details open>
@@ -85,7 +138,7 @@ order_number | STRING  | Custom field for identify internal platform payments
 </details>
 
 
-### CallBack for Unique address Invoice 
+## CallBack for Unique address Invoice 
 
 
 If the `callback_url` parameter is specified in the request `/api/v1/merchant/generate_nolimit_invoice`, then when the invoice status changes, a `POST` request with invoice data will be sent to the specified URL `1 per min within an hour` after the invoice status is changed to `SUCCESS` or `CANCEL`
