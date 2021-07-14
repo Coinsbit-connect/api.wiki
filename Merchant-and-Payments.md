@@ -40,6 +40,7 @@ Statuses are used to determine the status of a payment at the current moment and
 * `INITIALIZATION` - initial status when created
 * `PENDING` - waiting for payment from the user
 * `SUCCESS` - successful payment
+* `SUCCESS_WITH_SMALL_AMOUNT` - successful payment, but with user paid amount less than `invoiceAmount`
 * `CANCEL` - unsuccessful invoice
 
 
