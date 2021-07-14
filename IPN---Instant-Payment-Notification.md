@@ -1,6 +1,8 @@
   - [Intro](#intro)
   - [Authorization](#authorization)
   - [Statuses](#statuses)
+    - [invoice-or-deposit](#invoice-or-deposit)
+    - [Withdraw](#withdraw)
   - [Amounts Logic](#amounts-logic)
   - [Unique address Invoice Creation](#unique-address-invoice-creation)
   - [CallBack for Unique address Invoice](#callback-for-unique-address-invoice)
@@ -28,18 +30,19 @@ weKey - key for websockets
 Statuses are used to determine the status of a payment at the current moment and have common names in payment systems
 
 
-###Invoice or Deposit
+### Invoice or Deposit
 
-`INITIALIZATION` - initial status when created
-`PENDING` - waiting for payment from the user
-`SUCCESS` - successful payment
-`CANCEL` - unsuccessful invoice
+* `INITIALIZATION` - initial status when created
+* `PENDING` - waiting for payment from the user
+* `SUCCESS` - successful payment
+* `CANCEL` - unsuccessful invoice
 
-###Withdraw
-`PENDING` - waiting for success response from blockchain network
-`UNCONFIRMED_BY_ADMIN` - waiting for checking by admin in case if something went wrong
-`SUCCESS` - withdrawal successful
-`CANCEL` - withdrawal unsuccessful
+### Withdraw
+
+* `PENDING` - waiting for success response from blockchain network
+* `UNCONFIRMED_BY_ADMIN` - waiting for checking by admin in case if something went wrong
+* `SUCCESS` - withdrawal successful
+* `CANCEL` - withdrawal unsuccessful
 
 ## Amounts Logic
 
