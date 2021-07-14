@@ -12,7 +12,6 @@
     - [History by Latest](#history-by-latest)
     - [History by Period](#history-by-period)
 
-## Inro
 
 ## Authorization
 
