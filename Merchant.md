@@ -62,9 +62,7 @@ Statuses are used to determine the status of a payment at the current moment and
 ## IPN Instant Payment Notification 
 
 
-
-
-### Amounts Logic
+This is method for creation Invoice with 
 
 * `Amount` - that is parameters which shows how exactly was credited to Coinsbit balance ( fee included ) 
 * `ActualAmount` - that is parameters which shows how exactly was paid by your invoice or deposit ( without fee ) 
