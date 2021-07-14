@@ -107,9 +107,10 @@ payment_method | STRING | NO | Default for coins - basic, Default for tokens - E
 success_url | STRING | YES | URL for redirecting user in success case of payment
 error_url | STRING | YES | URL for redirecting user in unsuccessful case of payment
 invoiceAmount | STRING | YES | Expected amount of replenishment
-nonce | STRING | YES | Timestamp equal parameter for request quantity regulation (1 per second)
 order_number | STRING | NO | Custom field for identify internal platform payments
 callback_url | STRING | NO | URL for receiving CallBack of invoice status
+request | STRING | YES | Link for API method
+nonce | STRING | YES | Timestamp equal parameter for request quantity regulation (1 per second)
 
 **Request:**
 
@@ -123,6 +124,7 @@ callback_url | STRING | NO | URL for receiving CallBack of invoice status
       "callback_url":"https://yoursite.com/envirement",
       "invoiceAmount":"1000",
       "order_number":"ID_10",
+      "request":"/api/v1/merchant/ipn_create",
       "nonce":"microtime(true)*1000",
 }
 
@@ -178,6 +180,7 @@ If the `callback_url` parameter is specified in the request `/api/v1/merchant/ge
   <summary>
   </summary>
 
+**Response Parameters:**
 
 Name | Type  | Description
 ------------ |  ------------ | ------------
@@ -249,6 +252,7 @@ Type `POST`
 Name | Type | Mandatory | Description
 ------------ | ------------ | ------------ | ------------
 invoice| STRING | YES | Platform Internal invoice ID which was generated after invoice creation
+request | STRING | YES | Link for API method
 nonce | STRING | YES | Timestamp equal parameter for request quantity regulation (1 per second)
 
 
@@ -258,6 +262,7 @@ nonce | STRING | YES | Timestamp equal parameter for request quantity regulation
 ```javascript
 {
    "invoice":"a3ad686e-66ce-420f-a360-c0d3e96d6885",
+   "request":"/api/v1/merchant/invoice_status",
    "nonce":"microtime(true)*1000",
 }
 
@@ -292,8 +297,6 @@ updatedAt | STRING |  Time of invoice status updating in format('Y-m-d H:i:s')
    "message": "",
    "result": 
       {
-         "records": 
-            [
                {
                   "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
                   "order_number":"ID_10"
@@ -309,7 +312,7 @@ updatedAt | STRING |  Time of invoice status updating in format('Y-m-d H:i:s')
                   "txHash": "0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
                   "explorerLink": "https://etherscan.io/tx/0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
                   "createdAt": "2019-10-11 21:12:23",
-                  "updatedAt": "2019-10-11 21:12:23",
+                  "updatedAt": "2019-10-11 21:15:23",
                }
             ]
       }
@@ -343,6 +346,7 @@ Name | Type | Mandatory | Description
 ------------ | ------------ | ------------ | ------------
 from | TimeStamp | YES | Timestamp period from 
 to | TimeStamp | YES | Timestamp period from 
+request | STRING | YES | Link for API method
 nonce | STRING | YES | Timestamp equal parameter for request quantity regulation (1 per second)
 
 
@@ -354,6 +358,7 @@ nonce | STRING | YES | Timestamp equal parameter for request quantity regulation
    "from":"1617756100",
    "to":"1618756228",
    "nonce":"microtime(true)*1000",
+   "request":"/api/v1/merchant/invoice_list",
 }
 
 ```
@@ -462,6 +467,7 @@ ticker| STRING | YES | Currency ticker to payment ( USDT / USD / EUR / BTC )
 limit | STRING | YES | min:1 max:1000
 offset | STRING | YES | Pagination, max:100
 type | STRING | YES | `deposit` or `withdraw` - type of transaction (invoice = deposit=ipn)
+request | STRING | YES | Link for API method
 nonce | STRING | YES | Timestamp equal parameter for request quantity regulation (1 per second)
 
 
@@ -474,6 +480,7 @@ nonce | STRING | YES | Timestamp equal parameter for request quantity regulation
    "limit":"5",    //лимит записей которые вернет запрос min:1|max:1000
    "offset":"0",
    "type":"deposit",
+   "request":"/api/v1/payment/transactionslist",
    "nonce":"microtime(true)*1000",
 
 }
@@ -526,6 +533,22 @@ createdAt | STRING  |  Time of invoice creation in format('Y-m-d H:i:s'),
                   "txHash": "0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
                   "explorerLink": "https://etherscan.io/tx/0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
                   "createdAt": "2019-10-11 21:12:23",
+               },
+               {
+                  "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+                  "order_number":"ID_10"
+                  "txid":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+                  "ticker":"USDT",
+                  "payment_method":"ERC",
+                  "currency":"Tether USD",
+                  "amount":"1078.00000000",
+                  "actualAmount":"1100.00000000",
+                  "fee":"22.000000000000000000",
+                  "status":"successful",
+                  "address": "0xf353E0AB416b060da8D3E397679922EAcE7D78Db"
+                  "txHash": "0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+                  "explorerLink": "https://etherscan.io/tx/0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+                  "createdAt": "2019-10-11 21:12:23",
                }
             ]
       }
@@ -560,6 +583,7 @@ Name | Type | Mandatory | Description
 from | TimeStamp | YES | Timestamp period from 
 to | TimeStamp | YES | Timestamp period from 
 type | STRING | YES | `deposit` or `withdraw` - type of transaction (invoice = deposit=ipn)
+request | STRING | YES | Link for API method
 nonce | STRING | YES | Timestamp equal parameter for request quantity regulation (1 per second)
 
 
@@ -571,6 +595,7 @@ nonce | STRING | YES | Timestamp equal parameter for request quantity regulation
    "from":"1617756100",
    "to":"1618756228",
    "type":"deposit",
+   "request":"/api/v1/payment/transactionstimerangelist",
    "nonce":"microtime(true)*1000",
 }
 
@@ -607,6 +632,22 @@ createdAt | STRING  |  Time of invoice creation in format('Y-m-d H:i:s'),
       {
          "records": 
             [
+               {
+                  "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+                  "order_number":"ID_10"
+                  "txid":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
+                  "ticker":"USDT",
+                  "payment_method":"ERC",
+                  "currency":"Tether USD",
+                  "amount":"1078.00000000",
+                  "actualAmount":"1100.00000000",
+                  "fee":"22.000000000000000000",
+                  "status":"successful",
+                  "address": "0xf353E0AB416b060da8D3E397679922EAcE7D78Db"
+                  "txHash": "0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+                  "explorerLink": "https://etherscan.io/tx/0x67a4d966b5cf0a30d0b5223d5d55383ff69f4f22a64d109f18ac4f6e3f9d1a5b",
+                  "createdAt": "2019-10-11 21:12:23",
+               },
                {
                   "invoice":"9192b8ab-8582-4704-a48c-bd2cfcd08018",
                   "order_number":"ID_10"
