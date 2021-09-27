@@ -161,6 +161,8 @@ order_number | STRING  | Custom field for identify internal platform payments
             "success_url":"http://buy.ru",
             "error_url":"http://buy.ru",
             "order_number":"ID_10",
+            "address":"0x21Dd5c13925407e5bCec3f27aB11a355a9Dafbe3",
+            "status":"PENDING",
         }
 
     "code":"200"
