@@ -250,7 +250,7 @@ export class PaymentService {
     };
     const secret = '';
     const apiKey = '';
-    const baseUrl = 'https://dev.coinsdev.biz';
+    const baseUrl = 'https://api.coinsbit.io';
     const payload = JSON.stringify(input, null, 0);
     console.log(payload);
     const jsonPayload = Buffer.from(payload).toString('base64');
