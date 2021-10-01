@@ -15,6 +15,8 @@
 
 ## Authorization
 
+
+
 Follow 5 simple steps to use private methods:
 
 * Before authorization, you need to log in to https://coinsbit.io/login or register if the user has not yet been created https://coinsbit.io/register.
@@ -28,6 +30,132 @@ Each package will contain 3 keys:
 apiKey - public key
 apiSecret - private key
 weKey - key for websockets
+
+
+
+
+**Important!**
+
+  `nonce` - used as a parameter to protect against DDoS attacks and an excessive number of API requests. This parameter is most often used through a timestamp with a minimum step per second. Each next request must be greater than the next one in the `nonce` parameters.
+
+
+
+Let's look at a few examples of authorization in different development languages:
+
+**PHP**
+  <details  open>
+  <summary>
+  </summary>
+  
+  
+```php
+use GuzzleHttp\Client;
+
+public function callApi()
+{
+    $apiKey = '';
+    $apiSecret = '';
+		$request = ''; // /api/v1/order/new
+    $baseUrl = 'https://api.coinsbit.io';
+
+    $data = [
+        'request' => $request,
+        'nonce' => (string)\Carbon\Carbon::now()->timestamp,
+    ];
+
+    $completeUrl = $baseUrl . $request;
+    $dataJsonStr = json_encode($data, JSON_UNESCAPED_SLASHES);
+    $payload = base64_encode($dataJsonStr);
+    $signature = hash_hmac('sha512', $payload, $apiSecret);
+
+    $client = new Client();
+    try {
+        $res = $client->post($completeUrl, [
+            'headers' => [
+                'Content-type' => 'application/json',
+                'X-TXC-APIKEY' => $apiKey,
+                'X-TXC-PAYLOAD' => $payload,
+                'X-TXC-SIGNATURE' => $signature
+            ],
+            'body' => json_encode($data, JSON_UNESCAPED_SLASHES)
+        ]);
+    } catch (\Exception $e) {
+        return response()->json(['error' => $e->getMessage()]);
+    }
+
+    return response()->json(['result' => json_decode($res->getBody()->getContents())]);
+}
+```
+
+  </details>
+
+
+**Nest.js or Node.js**
+  <details  open>
+  <summary>
+  </summary>
+  
+  
+```php
+
+import { HttpService, Injectable } from '@nestjs/common';
+import * as crypto from 'crypto';
+import { AxiosResponse } from 'axios';
+
+export interface InvoicePayload {
+  success: boolean;
+  message: string;
+  result: {
+    invoice: string;
+    redirect_link: string;
+    ticker: string;
+    payment_method: string | null;
+    invoiceAmount: string;
+    success_url: string | null;
+    error_url: string | null;
+    order_number: string;
+    callback_url: string | null;
+  };
+  code: number;
+}
+
+@Injectable()
+export class PaymentService {
+  constructor(private http: HttpService) {}
+  createInvoice(): Promise<AxiosResponse<InvoicePayload>> {
+    const now = Date.now();
+    const input = {
+      callback_url: 'https://callback.url',
+      success_url: 'https://google.com/',
+      error_url: 'https://google.com/',
+      invoiceAmount: '100',
+      order_number: 'test',
+      request: '/api/v1/merchant/ipn_create',
+      ticker: 'ETH',
+      nonce: now,
+    };
+    const secret = '';
+    const apiKey = '';
+    const baseUrl = 'https://api.coinsbit.io';
+    const payload = JSON.stringify(input, null, 0);
+    console.log(payload);
+    const jsonPayload = Buffer.from(payload).toString('base64');
+    const encrypted = crypto.createHmac('sha512', secret).update(jsonPayload).digest('hex');
+    return this.http
+      .post<InvoicePayload>(`${baseUrl}/api/v1/merchant/ipn_create`, input, {
+        headers: {
+          'Content-type': 'application/json',
+          'X-TXC-APIKEY': apiKey,
+          'X-TXC-PAYLOAD': jsonPayload,
+          'X-TXC-SIGNATURE': encrypted,
+        },
+      })
+      .toPromise();
+  }
+}
+
+```
+  </details>
 
 ## Statuses
 
