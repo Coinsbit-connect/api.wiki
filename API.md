@@ -604,7 +604,7 @@ market | STRING | YES | Any Public Market
 
 *url exapmle
 ```
-`GET` /api/v1/public/ticker?market=ETH_BTC
+/api/v1/public/ticker?market=ETH_BTC
 ```
 
 
