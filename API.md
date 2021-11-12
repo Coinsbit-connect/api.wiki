@@ -461,11 +461,6 @@ public class AuthencationRA {
      "success": false
 }
 ```
-
-
-
-
-
   </details>
 
 
@@ -1037,20 +1032,23 @@ market | STRING |
 
 Name | Type | Mandatory | Description
 ------------ | ------------ | ------------ | ------------
+request | STRING | YES | A request path without the domain name
 market | STRING | YES | Any Market
 side | STRING | YES |  sell or buy
 amount | STRING | YES | Order amount in 1st Ticker of Pair
 price | STRING | YES | Order price in 2st Ticker of Pair
-
+nonce | STRING | YES | A number that is always greater than the previous request’s nonce number
 
 **Request:**
 
 ```javascript
 {
+  "request": "/api/v1/order/new",
   "market": "ETH_BTC",
   "side" : "sell",
   "amount" : "0.1",
   "price" : "0.1",
+  "nonce": "1636733702330"
 }
 ```
 
