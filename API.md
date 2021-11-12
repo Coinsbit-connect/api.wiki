@@ -425,7 +425,7 @@ public class AuthencationRA {
     "success": false
 }
 ```
-"Unauthorized request." - this error occurs if the request was signed incorrectly.
+**"Unauthorized request."** - this error occurs if the request was signed incorrectly.
 ```java
 {
     "message": [
@@ -436,7 +436,7 @@ public class AuthencationRA {
     "result": [],
     "success": false
 }
-
+```
 **"This action is unauthorized. Enable your key in API settings"** - this error occurs when you are using disabled API key.
 ```java
 {
