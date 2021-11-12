@@ -1550,7 +1550,7 @@ nonce | STRING | YES | A number that is always greater than the previous request
 
 ```javascript
 {
-  "request": "/api/v1/order/new",
+  "request": "/api/v1/account/order_history_list",
   "market": "ETH_BTC",
   "offset": 10,
   "limit": 100,
