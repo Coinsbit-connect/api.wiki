@@ -210,7 +210,7 @@ public function callApi()
   </summary>
   
   
-```php
+```javascript
 
 import { HttpService, Injectable } from '@nestjs/common';
 import * as crypto from 'crypto';
