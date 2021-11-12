@@ -477,7 +477,7 @@ All public methods requested with `GET` and consist only publick data.
   </summary>
 
 ```
-/api/v1/public/markets
+`GET` /api/v1/public/markets
 ```
 
 
@@ -527,7 +527,7 @@ minAmount | STRING |
   </summary>
 
 ```
-/api/v1/public/tickers
+`GET` /api/v1/public/tickers
 ```
 
 
@@ -583,7 +583,7 @@ change | STRING |
   </summary>
 
 ```
-/api/v1/public/ticker
+`GET` /api/v1/public/ticker
 ```
 
 **Request Parameters:**
@@ -604,7 +604,7 @@ market | STRING | YES | Any Public Market
 
 *url exapmle
 ```
-/api/v1/public/ticker?market=ETH_BTC
+`GET` /api/v1/public/ticker?market=ETH_BTC
 ```
 
 
@@ -659,7 +659,7 @@ change | STRING |
   </summary>
 
 ```
-/api/v1/public/book
+`GET` /api/v1/public/book
 ```
 
 
@@ -752,7 +752,7 @@ dealMoney | STRING |
   </summary>
 
 ```
-/api/v1/public/history/result
+`GET` /api/v1/public/history/result
 ```
 
 
@@ -820,7 +820,7 @@ total | STRING |
   </summary>
 
 ```
-/api/v1/public/symbols
+`GET` /api/v1/public/symbols
 ```
 
 
@@ -861,7 +861,7 @@ Pair | STRING |
   </summary>
 
 ```
-/api/v1/public/depth/result
+`GET` /api/v1/public/depth/result
 ```
 
 
@@ -935,7 +935,7 @@ amount | STRING |2st parametr - in left side currency
   </summary>
 
 ```
-/api/v1/public/kline
+`GET` /api/v1/public/kline
 ```
 
 
@@ -1024,7 +1024,7 @@ market | STRING |
   </summary>
 
 ```
-POST /api/v1/order/new
+`POST` /api/v1/order/new
 ```
 
 
@@ -1106,7 +1106,7 @@ dealFee | STRING  | Deal Fee of Order
   </summary>
 
 ```
-POST /api/v1/order/new_market
+`POST` /api/v1/order/new_market
 ```
 
 
@@ -1186,7 +1186,7 @@ dealFee | STRING  | Deal Fee of Order
   </summary>
 
 ```
-POST /api/v1/order/cancel
+`POST` /api/v1/order/cancel
 ```
 
 
@@ -1265,7 +1265,7 @@ dealFee | STRING  | Deal Fee of Order
   </summary>
 
 ```
-POST /api/v1/orders
+`POST` /api/v1/orders
 ```
 
 
@@ -1357,7 +1357,7 @@ dealFee | STRING  | Deal Fee of Order
   </summary>
 
 ```
-POST /api/v1/account/balances
+`POST` /api/v1/account/balances
 ```
 **Request Parameters:**
 
@@ -1418,7 +1418,7 @@ freeze | STRING | active orders amount
   </summary>
 
 ```
-POST /api/v1/account/balance
+`POST` /api/v1/account/balance
 ```
 
 **Request Parameters:**
@@ -1470,7 +1470,7 @@ freeze | STRING | active orders amount
   </summary>
 
 ```
-POST /api/v1/account/order
+`POST` /api/v1/account/order
 ```
 
 **Request Parameters:**
@@ -1545,7 +1545,7 @@ deal | STRING  | Trade amount in 2st Ticker of Pair.
   </summary>
 
 ```
-POST /api/v1/account/order_history_list
+`POST` /api/v1/account/order_history_list
 ```
 
 
