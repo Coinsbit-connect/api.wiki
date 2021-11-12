@@ -1361,9 +1361,8 @@ POST /api/v1/account/balances
 ```
 **Request Parameters:**
 
-
-Name | Type  | 
------------- | ------------ 
+Name | Type  | Description
+------------ | ------------ | ------------
 request | STRING | YES | A request path without the domain name
 nonce | STRING | YES | A number that is always greater than the previous request’s nonce number 
 
