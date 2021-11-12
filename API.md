@@ -275,8 +275,8 @@ export class PaymentService {
 <details  open>
   <summary>
   </summary>
-```php
-import io.restassured.builder.RequestSpecBuilder;
+
+`import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.specification.RequestSpecification;
 
 import javax.crypto.Mac;
@@ -358,16 +358,18 @@ public class AuthencationRA {
         SecretKeySpec secretKeySpec = new SecretKeySpec(API_SECRET.getBytes(), SHA512);
         Mac mac = Mac.getInstance(SHA512);
         mac.init(secretKeySpec);
+
         byte[] bytes = mac.doFinal(data.getBytes());
         Formatter formatter = new Formatter();
         for (byte b : bytes) {
             formatter.format("%02x", b);
         }
+
         return formatter.toString();
     }
 }
+`
 
-```
   </details>
 
 
