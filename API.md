@@ -1024,7 +1024,7 @@ market | STRING |
   </summary>
 
 ```
-/api/v1/order/new
+POST /api/v1/order/new
 ```
 
 
@@ -1106,7 +1106,7 @@ dealFee | STRING  | Deal Fee of Order
   </summary>
 
 ```
-/api/v1/order/new_market
+POST /api/v1/order/new_market
 ```
 
 
@@ -1114,18 +1114,21 @@ dealFee | STRING  | Deal Fee of Order
 
 Name | Type | Mandatory | Description
 ------------ | ------------ | ------------ | ------------
+request | STRING | YES | A request path without the domain name
 market | STRING | YES | Any Market
 direction | STRING | YES |  sell or buy
 amount | STRING | YES | Order amount in 1st Ticker of Pair
-
+nonce | STRING | YES | A number that is always greater than the previous request’s nonce number
 
 **Request:**
 
 ```javascript
 {
+  "request": "/api/v1/order/new_market",
   "market": "ETH_BTC",
   "direction": "buy", // or "sell"
   "amount": 100,
+  "nonce": "1636733702330"
 }
 ```
 
@@ -1183,7 +1186,7 @@ dealFee | STRING  | Deal Fee of Order
   </summary>
 
 ```
-/api/v1/order/cancel
+POST /api/v1/order/cancel
 ```
 
 
@@ -1191,15 +1194,19 @@ dealFee | STRING  | Deal Fee of Order
 
 Name | Type | Mandatory | Description
 ------------ | ------------ | ------------ | ------------
+request | STRING | YES | A request path without the domain name
 market | STRING | YES | Any Market
 orderId | STRING | YES |  Order ID for canceling
+nonce | STRING | YES | A number that is always greater than the previous request’s nonce number
 
 **Request:**
 
 ```javascript
 {
+  "request": "/api/v1/order/cancel",
   "market": "ETH_BTC",
-  "orderId": 25749
+  "orderId": 25749,
+  "nonce": "1636733702330"
 }
 ```
 
@@ -1258,7 +1265,7 @@ dealFee | STRING  | Deal Fee of Order
   </summary>
 
 ```
-/api/v1/orders
+POST /api/v1/orders
 ```
 
 
@@ -1266,17 +1273,21 @@ dealFee | STRING  | Deal Fee of Order
 
 Name | Type | Mandatory | Description
 ------------ | ------------ | ------------ | ------------
+request | STRING | YES | A request path without the domain name
 market | STRING | YES | Any Market
 offset | STRING | NO |  Default: 0
 limit | NUMERIC | NO |  Default: 50
+nonce | STRING | YES | A number that is always greater than the previous request’s nonce number
 
 **Request:**
 
 ```javascript
 {
+  "request": "/api/v1/orders",
   "market": "ETH_BTC",
   "offset": 10,
-  "limit": 100 
+  "limit": 100,
+  "nonce": "1636733702330"
 }
 ```
 
@@ -1346,7 +1357,7 @@ dealFee | STRING  | Deal Fee of Order
   </summary>
 
 ```
-/api/v1/account/balances
+POST /api/v1/account/balances
 ```
 
 
@@ -1354,11 +1365,9 @@ dealFee | STRING  | Deal Fee of Order
 
 
 Name | Type  | Description
------------- | ------------ | ------------ 
+------------ | ------------ | ------------
 available | NUMERIC | Amount without active orders
 freeze | STRING | active orders amount
-
-
 
 
 **Response:**
@@ -1395,37 +1404,34 @@ freeze | STRING | active orders amount
   </summary>
 
 ```
-/api/v1/account/balance
+POST /api/v1/account/balance
 ```
-
 
 **Request Parameters:**
 
 
 Name | Type  | 
 ------------ | ------------ 
-currency | STRING 
-
-
+request | STRING | YES | A request path without the domain name
+currency | STRING
+nonce | STRING | YES | A number that is always greater than the previous request’s nonce number 
 
 
 **Request:**
 ```javascript
 {
-  "currency": "ETH"
+  "request": "/api/v1/account/balance",
+  "currency": "ETH",
+  "nonce": "1636733702330"
 }
 ```
 
 **Response Parameters:**
 
-
 Name | Type  | Description
 ------------ | ------------ | ------------ 
 available | NUMERIC | Amount without active orders
 freeze | STRING | active orders amount
-
-
-
 
 **Response:**
 ```javascript
@@ -1450,26 +1456,29 @@ freeze | STRING | active orders amount
   </summary>
 
 ```
-/api/v1/account/order
+POST /api/v1/account/order
 ```
-
 
 **Request Parameters:**
 
 
 Name | Type | Mandatory | Description
 ------------ | ------------ | ------------ | ------------
+request | STRING | YES | A request path without the domain name
 market | STRING | YES | Any Market
 offset | STRING | NO |  Default: 0
 limit | NUMERIC | NO |  Default: 50
+nonce | STRING | YES | A number that is always greater than the previous request’s nonce number
 
 **Request:**
 
 ```javascript
 {
+  "request": "/api/v1/account/order",
   "market": "ETH_BTC",
   "offset": 10,
-  "limit": 100 
+  "limit": 100,
+  "nonce": "1636733702330"
 }
 ```
 
@@ -1485,10 +1494,6 @@ Id | NUMERIC  | User ID
 dealOrderId | NUMERIC  | Trade ID
 role | NUMERIC  | Trade Role: Taker or Maker
 deal | STRING  | Trade amount in 2st Ticker of Pair. 
-
-
-
-
 
 
 **Response:**
@@ -1526,7 +1531,7 @@ deal | STRING  | Trade amount in 2st Ticker of Pair.
   </summary>
 
 ```
-/api/v1/account/order_history_list
+POST /api/v1/account/order_history_list
 ```
 
 
@@ -1535,17 +1540,21 @@ deal | STRING  | Trade amount in 2st Ticker of Pair.
 
 Name | Type | Mandatory | Description
 ------------ | ------------ | ------------ | ------------
+request | STRING | YES | A request path without the domain name
 market | STRING | YES | Any Market
 offset | STRING | NO |  Default: 0
 limit | NUMERIC | NO |  Default: 50
+nonce | STRING | YES | A number that is always greater than the previous request’s nonce number
 
 **Request:**
 
 ```javascript
 {
+  "request": "/api/v1/order/new",
   "market": "ETH_BTC",
   "offset": 10,
-  "limit": 100 
+  "limit": 100,
+  "nonce": "1636733702330"
 }
 ```
 
@@ -1567,8 +1576,6 @@ dealFee | STRING  | Deal Fee of Order
 dealStock | STRING  | Order Amount in 1st Ticker of Pair
 dealMoney | STRING  | Order Amount in 2st Ticker of Pair 
 marketName | STRING  |  Market of placed order
-
-
 
 
 **Response:**
