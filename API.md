@@ -13,7 +13,7 @@
     - [Depth List](#depth-list)
     - [List of Graphic Data KLine](#list-of-graphic-data-kline)
  
-  - [Private Data Methods](#public-data-methods)
+  - [Private Data Methods](#private-data-methods)
     - [Create new Limit Order](#create-new-limit-order)
     - [Create new Market Order](#create-new-market-order)
     - [Cancel Order](#cancel-order)
