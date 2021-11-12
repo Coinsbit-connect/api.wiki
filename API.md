@@ -1359,7 +1359,22 @@ dealFee | STRING  | Deal Fee of Order
 ```
 POST /api/v1/account/balances
 ```
+**Request Parameters:**
 
+
+Name | Type  | 
+------------ | ------------ 
+request | STRING | YES | A request path without the domain name
+nonce | STRING | YES | A number that is always greater than the previous request’s nonce number 
+
+
+**Request:**
+```javascript
+{
+  "request": "/api/v1/account/balance",
+  "nonce": "1636733702330"
+}
+```
 
 **Response Parameters:**
 
