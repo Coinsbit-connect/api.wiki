@@ -1361,8 +1361,8 @@ POST /api/v1/account/balances
 ```
 **Request Parameters:**
 
-Name | Type  | Description
------------- | ------------ | ------------
+Name | Type | Mandatory | Description
+------------ | ------------ | ------------ | ------------
 request | STRING | YES | A request path without the domain name
 nonce | STRING | YES | A number that is always greater than the previous request’s nonce number 
 
@@ -1370,7 +1370,7 @@ nonce | STRING | YES | A number that is always greater than the previous request
 **Request:**
 ```javascript
 {
-  "request": "/api/v1/account/balance",
+  "request": "/api/v1/account/balances",
   "nonce": "1636733702330"
 }
 ```
