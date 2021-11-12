@@ -276,7 +276,10 @@ export class PaymentService {
   <summary>
   </summary>
 
-`import io.restassured.builder.RequestSpecBuilder;
+```java
+
+
+import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.specification.RequestSpecification;
 
 import javax.crypto.Mac;
@@ -368,8 +371,8 @@ public class AuthencationRA {
         return formatter.toString();
     }
 }
-`
 
+```
   </details>
 
 
