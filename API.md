@@ -296,8 +296,8 @@ public class AuthencationRA {
     private static final String REQUEST_URL = "https://coinsbit.io";
     private static final String API_PATH = "/api/v1/account/balance";
 
-    private static final String API_KEY = "9bd5689cf66a476d38b5bbfe411de70d";
-    private static final String API_SECRET = "72ef43bead6ab33cb1bdbea12e64d39c";
+    private static final String API_KEY = " ";
+    private static final String API_SECRET = " ";
 
 
     public static void main(String[] args) throws Exception {
