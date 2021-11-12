@@ -306,11 +306,6 @@ public class AuthencationRA {
         API_PATH - /api/v1/account/balance
         Request:
         {
-            "currency": "ETH"
-        }
-
-        after
-        {
             "request": "/api/v1/account/balance",
             "currency": "ETH",
             "nonce": "1636632351778" //<- TimeStamp
